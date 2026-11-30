@@ -22,6 +22,7 @@ while ( have_posts() ) :
 	$afz_delivery = get_page_by_path( 'delivery' );
 	$afz_returns = get_page_by_path( 'returns' );
 	$afz_gift    = $product && $product->is_type( 'wgm_gift_card' );
+	$afz_size    = AFZ_Woo::size( $product );
 	?>
 	<main id="content" class="afz afz-product">
 		<?php do_action( 'woocommerce_before_single_product' ); ?>
@@ -51,7 +52,7 @@ while ( have_posts() ) :
 					<div class="pdp__summary summary entry-summary">
 						<?php woocommerce_breadcrumb(); ?>
 						<p class="eyebrow"><?php echo esc_html( trim( ( $afz_scent ? $afz_scent['family'] . ' · ' : '' ) . ( 'Diffuser' === $afz_label ? 'Reed Diffuser' : $afz_label ), ' ·' ) ); ?></p>
-						<h1 class="display pdp__title product_title entry-title"><?php the_title(); ?></h1>
+						<h1 class="display pdp__title product_title entry-title"><?php echo esc_html( AFZ_Woo::short_name( $product ) ); ?></h1>
 						<div class="pdp__meta">
 							<p class="price pdp__price"><?php echo $product->get_price_html(); // phpcs:ignore ?></p>
 							<?php if ( $afz_count ) : ?>
@@ -82,6 +83,13 @@ while ( have_posts() ) :
 										</a>
 									<?php endforeach; ?>
 								</div>
+							</div>
+						<?php endif; ?>
+
+						<?php if ( $afz_size ) : ?>
+							<div class="pdp__sizes">
+								<p class="mono pdp__sizes-label"><?php esc_html_e( 'Size', 'afazalif' ); ?></p>
+								<div class="pdp__sizes-list" role="list"><span class="pdp__size is-active" role="listitem" aria-current="true"><?php echo esc_html( $afz_size ); ?></span></div>
 							</div>
 						<?php endif; ?>
 

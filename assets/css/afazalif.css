@@ -1623,6 +1623,12 @@ html body { font-weight: 400; }
 .afz #wps_shortcode_check_balance:hover { background-position: 100% 0 !important; }
 .afz .wps-gift-card-balance-shortcode .wps-shortcode-spinner { border-color: var(--gold) !important; border-top-color: transparent !important; }
 
+/* Size tab on the product page: the size comes out of the title (client, 29 Nov) */
+.afz .pdp__sizes { display: flex; flex-direction: column; gap: 10px; margin: 0 0 22px; }
+.afz .pdp__sizes-label { color: var(--muted); }
+.afz .pdp__sizes-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.afz .pdp__size { display: inline-flex; align-items: center; justify-content: center; min-width: 104px; height: 48px; padding: 0 24px; border: 1px solid var(--gold); border-radius: 12px; background: linear-gradient(135deg, rgba(217,171,60,.2), rgba(217,171,60,.06)); color: var(--ivory); font: 500 15px var(--f-body); letter-spacing: .06em; }
+
 
 /* ---------- assets/css/src/pages.css ---------- */
 /* =========================================================

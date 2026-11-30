@@ -156,7 +156,7 @@ $faq = array(
 	array( 'Returns & refunds', 'When will I receive my refund?', '<p>A typical refund takes up to 14 working days.</p><p>If you paid with a gift card, store credit or a voucher, a replacement to the value of the refund will be issued. We’ll email you when your parcel arrives back with us, and again when your refund has been processed.</p>' ),
 	array( 'Returns & refunds', 'Can I exchange instead of a refund?', '<p>Unfortunately we don’t offer exchanges. Simply return your item(s) and reorder a replacement. Your refund will be processed once we’ve received your unwanted item(s).</p>' ),
 	array( 'Returns & refunds', 'I received an incorrect item. What do I do?', '<p>To get this fixed for you as soon as possible, reply to your order confirmation email with a picture and a short description of the incorrect item you received.</p>' ),
-	array( 'Products & care', 'How long does a reed diffuser last?', '<p>A 200ml reed diffuser lasts for approximately 6 to 12 weeks, depending on room temperature and airflow. Our diffuser refills last the same.</p><p>Read our <a href="/care-guide/">Care guide</a> for tips to make every scent last longer.</p>' ),
+	array( 'Products & care', 'How long does a reed diffuser last?', '<p>A 200ml reed diffuser lasts for approximately 13 to 26 weeks, depending on room temperature and airflow. Our diffuser refills last the same.</p><p>Read our <a href="/care-guide/">Care guide</a> for tips to make every scent last longer.</p>' ),
 	array( 'Products & care', 'What are your candles made from?', '<p>Our candles are hand-poured with soy wax.</p>' ),
 	array( 'Products & care', 'Are your products vegan?', '<p>Yes. Our products are vegan and cruelty-free, and free from parabens and sulfates.</p>' ),
 	array( 'Products & care', 'Are your products safe around pets and children?', '<p>Please keep all of our products out of reach of children and pets, and never leave a burning candle unattended. If you have a pet with a sensitivity, check with your vet before using fragrance products around them.</p>' ),
@@ -269,11 +269,11 @@ $page( 'care-guide', 'Care Guide', array(
 			'theme'   => 'light',
 			'eyebrow' => 'Reed diffusers & refills',
 			'title'   => "Refill,\n{don’t replace}",
-			'body'    => '<p>A 200ml reed diffuser lasts approximately 6 to 12 weeks, and each 200ml refill lasts the same. When your diffuser runs low, keep the bottle and top it up with your chosen refill.</p>',
+			'body'    => '<p>A 200ml reed diffuser lasts approximately 13 to 26 weeks, and each 200ml refill lasts the same. When your diffuser runs low, keep the bottle and top it up with your chosen refill.</p>',
 		) ),
 		$el( 'afz-cards', array(
 			'eyebrow' => 'Reed diffusers',
-			'title'   => '6 to 12 weeks {of fragrance}',
+			'title'   => '13 to 26 weeks {of fragrance}',
 			'intro'   => 'How long a diffuser lasts depends on room temperature and airflow.',
 			'columns' => '3',
 			'items'   => array(

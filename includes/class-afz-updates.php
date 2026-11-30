@@ -25,6 +25,7 @@ class AFZ_Updates {
 		'2026-11-tcs-email'        => 'tcs_email',
 		'2026-11-hello-world'      => 'hello_world',
 		'2026-11-tcs-gift-cards'   => 'tcs_gift_cards',
+		'2026-12-diffuser-weeks'   => 'diffuser_weeks',
 	);
 
 	/** Gift card terms the client asked for (27 Nov). tools/pages.php adds them too when it builds the page. */
@@ -413,5 +414,34 @@ class AFZ_Updates {
 			\Elementor\Plugin::$instance->files_manager->clear_cache();
 		}
 		return 'removed ' . $removed;
+	}
+
+	/**
+	 * Reed diffusers and refills last 13 to 26 weeks, not 6 to 12 (client, 29 Nov): every product
+	 * description, the FAQ and the Care guide.
+	 */
+	private static function diffuser_weeks() {
+		global $wpdb;
+		$fixed = 0;
+		$ids   = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'product' AND post_status <> 'trash' AND ( post_content REGEXP '6 ?[-–] ?12 weeks' OR post_excerpt REGEXP '6 ?[-–] ?12 weeks' )" ); // phpcs:ignore
+		foreach ( $ids as $id ) {
+			$p = get_post( $id );
+			wp_update_post( array(
+				'ID'           => $id,
+				'post_content' => preg_replace( '/6 ?[-–] ?12 weeks/u', '13–26 weeks', $p->post_content ),
+				'post_excerpt' => preg_replace( '/6 ?[-–] ?12 weeks/u', '13–26 weeks', $p->post_excerpt ),
+			) );
+			++$fixed;
+		}
+		$pages = 0;
+		foreach ( array( 'faq', 'care-guide' ) as $slug ) {
+			$page = get_page_by_path( $slug );
+			$json = $page ? (string) get_post_meta( $page->ID, '_elementor_data', true ) : '';
+			if ( '' !== $json && false !== strpos( $json, '6 to 12 weeks' ) ) {
+				self::save_layout( $page->ID, str_replace( '6 to 12 weeks', '13 to 26 weeks', $json ) );
+				++$pages;
+			}
+		}
+		return $fixed . ' products, ' . $pages . ' pages';
 	}
 }

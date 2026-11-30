@@ -86,7 +86,7 @@ class AFZ_Widget_Products extends AFZ_Widget_Base {
 								<?php endif; ?>
 							</a>
 							<div class="prod__info">
-								<h3 class="display prod__name"><a href="<?php echo esc_url( $p->get_permalink() ); ?>"><?php echo esc_html( $p->get_name() ); ?></a></h3>
+								<h3 class="display prod__name"><a href="<?php echo esc_url( $p->get_permalink() ); ?>"><?php echo esc_html( AFZ_Woo::short_name( $p ) ); ?></a></h3>
 								<span class="prod__price"><?php echo esc_html( $price ); ?></span>
 								<?php if ( $notes ) : ?><span class="mono prod__notes"><?php echo esc_html( $notes ); ?></span><?php endif; ?>
 								<?php if ( $count ) : ?><span class="prod__rating"><span class="stars" aria-label="<?php echo esc_attr( sprintf( __( 'Rated %s out of 5', 'afazalif' ), $p->get_average_rating() ) ); ?>">★★★★★</span><span class="mono"><?php echo esc_html( sprintf( _n( '%d review', '%d reviews', $count, 'afazalif' ), $count ) ); ?></span></span><?php endif; ?>

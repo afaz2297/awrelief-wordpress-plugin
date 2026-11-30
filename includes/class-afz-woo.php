@@ -33,6 +33,16 @@ class AFZ_Woo {
 		add_filter( 'woocommerce_product_needs_shipping', function ( $needs, $product ) {
 			return $product && $product->is_type( 'wgm_gift_card' ) ? false : $needs;
 		}, 20, 2 );
+		// the size shows as a tab on the product page, so the breadcrumb ends with the name alone
+		add_filter( 'woocommerce_get_breadcrumb', function ( $crumbs ) {
+			if ( $crumbs && is_product() ) {
+				$p = wc_get_product( get_queried_object_id() );
+				if ( $p ) {
+					$crumbs[ count( $crumbs ) - 1 ][0] = self::short_name( $p );
+				}
+			}
+			return $crumbs;
+		} );
 		add_filter( 'woocommerce_my_account_my_orders_actions', array( $this, 'order_return_action' ), 10, 2 );
 		add_action( 'wc_ajax_afz_search', array( $this, 'live_search' ) );
 		// after WooCommerce's own product query, which resets post__in and the sort order
@@ -354,7 +364,7 @@ class AFZ_Woo {
 				<?php endif; ?>
 			</a>
 			<div class="prod__info">
-				<h3 class="display prod__name"><a href="<?php echo esc_url( $product->get_permalink() ); ?>"><?php echo esc_html( $product->get_name() ); ?></a></h3>
+				<h3 class="display prod__name"><a href="<?php echo esc_url( $product->get_permalink() ); ?>"><?php echo esc_html( self::short_name( $product ) ); ?></a></h3>
 				<span class="prod__price"><?php echo wp_kses_post( $price ); ?></span>
 				<?php if ( $notes ) : ?><span class="mono prod__notes"><?php echo esc_html( $notes ); ?></span><?php endif; ?>
 				<?php if ( $count ) : ?><span class="prod__rating"><?php echo self::stars( (float) $product->get_average_rating() ); // phpcs:ignore ?><span class="mono"><?php echo esc_html( sprintf( _n( '%d review', '%d reviews', $count, 'afazalif' ), $count ) ); ?></span></span><?php endif; ?>
@@ -371,6 +381,24 @@ class AFZ_Woo {
 	}
 
 	/** Other formats of the same scent ("Also as: Diffuser £34.99"). */
+	/** Size written in the product name ("Heaven Candle 220g"), or in its description for refills ("200ml"). */
+	public static function size( $product ) {
+		if ( preg_match( '/\s(\d+(?:\.\d+)?)\s?(g|kg|ml|l)$/i', trim( $product->get_name() ), $m ) ) {
+			return $m[1] . strtolower( $m[2] );
+		}
+		if ( 'Refill' === AFZ_Scents::format_label( $product ) && preg_match( '/\b(\d{2,4})\s?ml\b/i', wp_strip_all_tags( $product->get_description() ), $m ) ) {
+			return $m[1] . 'ml';
+		}
+		return '';
+	}
+
+	/** Product name without the size, which shows as a tab instead (client, 29 Nov). */
+	public static function short_name( $product ) {
+		$name = trim( $product->get_name() );
+		$cut  = preg_replace( '/\s+\d+(?:\.\d+)?\s?(g|kg|ml|l)$/i', '', $name );
+		return '' !== trim( $cut ) ? $cut : $name;
+	}
+
 	public static function siblings( $product ) {
 		$sc = AFZ_Scents::of_product( $product->get_id() );
 		if ( ! $sc ) {
