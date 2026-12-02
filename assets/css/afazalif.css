@@ -1286,7 +1286,9 @@ html body { font-weight: 400; }
 .afz .pdp-reviews .star-rating::before { content: '★★★★★'; position: absolute; left: 0; top: 0; }
 .afz .pdp-reviews .star-rating span { position: absolute; left: 0; top: 0; overflow: hidden; height: 100%; color: var(--gold-lo); text-indent: -999em; }
 .afz .pdp-reviews .star-rating span::before { content: '★★★★★'; position: absolute; left: 0; top: 0; text-indent: 0; }
-.afz .pdp-reviews .description p { font: italic 500 clamp(19px, 1.5vw, 23px)/1.4 var(--f-display); font-variation-settings: 'opsz' 24; margin: 0 0 16px; }
+/* easier to read (client, 1 Dec): upright Garamond like the homepage reviews, not italic Bodoni */
+.afz .pdp-reviews .description p { font: 400 clamp(18px, 1.3vw, 20px)/1.6 'EB Garamond', Georgia, serif; letter-spacing: 0; color: var(--text-dark); margin: 0 0 14px; }
+.afz .pdp-reviews .description { margin-top: 12px; }
 .afz .pdp-reviews .meta { margin: 0; font: 400 11px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted-dark); }
 .afz .pdp-reviews .meta strong { color: var(--text-dark); font-weight: 400; }
 .afz .pdp-reviews .woocommerce-review__verified { color: var(--gold-lo); }
