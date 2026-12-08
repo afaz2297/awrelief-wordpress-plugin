@@ -28,7 +28,7 @@ class AFZ_Widget_Reviews extends AFZ_Widget_Base {
 			'default' => 'shop',
 			'options' => array( 'shop' => __( 'Latest 5-star reviews from the shop', 'afazalif' ), 'manual' => __( 'Hand-picked (below)', 'afazalif' ) ),
 		) );
-		$this->add_control( 'limit', array( 'label' => __( 'How many', 'afazalif' ), 'type' => Controls_Manager::NUMBER, 'default' => 6, 'min' => 2, 'max' => 12, 'condition' => array( 'source' => 'shop' ) ) );
+		$this->add_control( 'limit', array( 'label' => __( 'How many at most', 'afazalif' ), 'description' => __( 'Every visit shows them in a different order. New 5-star reviews join once approved.', 'afazalif' ), 'type' => Controls_Manager::NUMBER, 'default' => 60, 'min' => 2, 'max' => 100, 'condition' => array( 'source' => 'shop' ) ) );
 		$this->add_control( 'min_words', array( 'label' => __( 'Skip reviews shorter than (words)', 'afazalif' ), 'type' => Controls_Manager::NUMBER, 'default' => 8, 'condition' => array( 'source' => 'shop' ) ) );
 		$r = new Repeater();
 		$r->add_control( 'text', array( 'label' => __( 'Review', 'afazalif' ), 'type' => Controls_Manager::TEXTAREA ) );
@@ -50,7 +50,7 @@ class AFZ_Widget_Reviews extends AFZ_Widget_Base {
 	/** Latest approved 5-star product reviews with enough to say. */
 	private static function shop_reviews( $limit, $min_words ) {
 		$out      = array();
-		$comments = get_comments( array( 'type' => 'review', 'status' => 'approve', 'number' => 60, 'meta_query' => array( array( 'key' => 'rating', 'value' => 5 ) ) ) ); // phpcs:ignore
+		$comments = get_comments( array( 'type' => 'review', 'post_type' => 'product', 'status' => 'approve', 'number' => 2 * $limit, 'meta_query' => array( array( 'key' => 'rating', 'value' => 5 ) ) ) ); // phpcs:ignore
 		$seen     = array();
 		foreach ( $comments as $c ) {
 			// star emoji typed into a review would sit huge inside the quote; the card shows its own stars
@@ -94,7 +94,7 @@ class AFZ_Widget_Reviews extends AFZ_Widget_Base {
 					<div class="reviews__score"><span class="display"><?php echo esc_html( number_format( $avg, 1 ) ); ?></span><span class="stars" aria-label="<?php echo esc_attr( sprintf( __( '%s out of 5 stars', 'afazalif' ), number_format( $avg, 1 ) ) ); ?>">★★★★★</span><span class="mono"><?php echo esc_html( $s['score_text'] ); ?></span></div>
 				</div>
 				<div class="reviews__stage" data-cursor="Drag">
-					<div class="reviews__track">
+					<div class="reviews__track"<?php echo 'shop' === $s['source'] ? ' data-shuffle' : ''; ?>>
 						<?php foreach ( $items as $i => $r ) : ?>
 							<figure class="review<?php echo 0 === $i ? ' is-active' : ''; ?>">
 								<span class="review__stars" aria-hidden="true">★★★★★</span>

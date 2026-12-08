@@ -26,6 +26,7 @@ class AFZ_Updates {
 		'2026-11-hello-world'      => 'hello_world',
 		'2026-11-tcs-gift-cards'   => 'tcs_gift_cards',
 		'2026-12-diffuser-weeks'   => 'diffuser_weeks',
+		'2026-12-owner-confirmed'  => 'owner_confirmed',
 	);
 
 	/** Gift card terms the client asked for (27 Nov). tools/pages.php adds them too when it builds the page. */
@@ -443,5 +444,29 @@ class AFZ_Updates {
 			}
 		}
 		return $fixed . ' products, ' . $pages . ' pages';
+	}
+
+	/**
+	 * Most orders are taken in the app and carry no email, so WooCommerce cannot match their
+	 * reviews. The owner confirmed on 7 Dec that everyone who had reviewed by then bought from
+	 * AWRELIEF. Later reviews are matched by WooCommerce or ticked one by one on the review screen.
+	 */
+	private static function owner_confirmed() {
+		$n       = 0;
+		$reviews = get_comments( array(
+			'type'       => 'review',
+			'post_type'  => 'product',
+			'status'     => 'approve',
+			'date_query' => array( array( 'column' => 'comment_date_gmt', 'before' => '2026-12-07 11:00:00' ) ),
+		) );
+		foreach ( $reviews as $c ) {
+			if ( get_comment_meta( $c->comment_ID, 'rating', true ) && ! get_comment_meta( $c->comment_ID, 'verified', true ) ) {
+				update_comment_meta( $c->comment_ID, 'verified', 1 );
+				update_comment_meta( $c->comment_ID, 'afz_verified_note', 'Purchase confirmed by the shop owner, 7 December 2026' );
+				++$n;
+			}
+		}
+		do_action( 'cache_enabler_clear_complete_cache' );
+		return $n . ' reviews';
 	}
 }

@@ -468,10 +468,23 @@
      Reviews slider (drag, arrows, auto-advance)
      --------------------------------------------------------- */
   $$('.reviews').forEach(sec => {
-    const rTrack = $('.reviews__track', sec), rCards = $$('.review', sec), rCount = $('.reviews__count b', sec);
+    const rTrack = $('.reviews__track', sec), rCount = $('.reviews__count b', sec);
+    let rCards = $$('.review', sec);
     if (!rTrack || rCards.length < 2) return;
+    // a new order on every visit (done here because the page itself is cached), keeping one person's reviews apart where possible
+    if ('shuffle' in rTrack.dataset) {
+      const pool = gsap.utils.shuffle([...rCards]), by = c => $('.review__by .mono', c).textContent;
+      rCards = [];
+      while (pool.length) {
+        const last = rCards[rCards.length - 1];
+        const next = last ? pool.findIndex(c => by(c) !== by(last)) : 0;
+        rCards.push(pool.splice(Math.max(0, next), 1)[0]);
+      }
+      rCards.forEach((c, k) => { c.classList.toggle('is-active', k === 0); rTrack.appendChild(c); });
+    }
     let ri = 0, rTimer;
-    const step = () => rCards[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(rTrack).columnGap) || 30);
+    // offsetLeft ignores the smaller scale of inactive cards; measuring the scaled width drifted further off with every card
+    const step = () => rCards[1].offsetLeft - rCards[0].offsetLeft;
     const goRev = i => {
       ri = (i + rCards.length) % rCards.length;
       gsap.to(rTrack, { x: -ri * step(), duration: reduced ? 0 : 1.2, ease: 'expo.out' });

@@ -67,6 +67,44 @@ class AFZ_Woo {
 			$a['columns']        = 4;
 			return $a;
 		} );
+		// product reviews carry the homepage's badge; WooCommerce's own "(verified owner)" label is replaced by it
+		add_filter( 'pre_option_woocommerce_review_rating_verification_label', function ( $v ) {
+			return is_admin() ? $v : 'no';
+		} );
+		add_action( 'woocommerce_review_meta', function ( $c ) {
+			if ( get_comment_meta( $c->comment_ID, 'rating', true ) && wc_review_is_from_verified_owner( $c->comment_ID ) ) {
+				echo '<p class="meta"><span class="verified">' . esc_html__( 'Verified buyer', 'afazalif' ) . '</span></p>';
+			}
+		}, 11 );
+		add_action( 'add_meta_boxes_comment', array( $this, 'verified_box' ) );
+		add_action( 'edit_comment', array( $this, 'save_verified' ) );
+	}
+
+	/** Review screen: the owner can confirm a buyer WooCommerce has no order for (a market stall, another email address). */
+	public function verified_box( $comment ) {
+		if ( 'product' !== get_post_type( $comment->comment_post_ID ) || ! get_comment_meta( $comment->comment_ID, 'rating', true ) ) {
+			return;
+		}
+		add_meta_box( 'afz-verified', __( 'Verified buyer', 'afazalif' ), function ( $c ) {
+			wp_nonce_field( 'afz_verified_' . $c->comment_ID, 'afz_verified_nonce' );
+			?>
+			<p><label><input type="checkbox" name="afz_verified" value="1" <?php checked( (bool) get_comment_meta( $c->comment_ID, 'verified', true ) ); ?>> <?php esc_html_e( 'I have checked that this person bought this product', 'afazalif' ); ?></label></p>
+			<p><label for="afz-verified-note"><?php esc_html_e( 'How you know (order number, market stall, direct message). Needed to add the badge; shoppers do not see it.', 'afazalif' ); ?></label><br>
+			<input type="text" class="widefat" id="afz-verified-note" name="afz_verified_note" value="<?php echo esc_attr( get_comment_meta( $c->comment_ID, 'afz_verified_note', true ) ); ?>"></p>
+			<p class="description"><?php esc_html_e( 'Reviews that match a shop order get the badge by themselves.', 'afazalif' ); ?></p>
+			<?php
+		}, 'comment', 'normal' );
+	}
+
+	public function save_verified( $id ) {
+		if ( ! isset( $_POST['afz_verified_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['afz_verified_nonce'] ), 'afz_verified_' . $id ) || ! current_user_can( 'edit_comment', $id ) ) {
+			return;
+		}
+		$note = sanitize_text_field( wp_unslash( $_POST['afz_verified_note'] ?? '' ) );
+		$was  = (bool) get_comment_meta( $id, 'verified', true );
+		// a new badge needs a note; one WooCommerce gave from an order stays without it
+		update_comment_meta( $id, 'verified', (int) ( ! empty( $_POST['afz_verified'] ) && ( $was || '' !== $note ) ) );
+		update_comment_meta( $id, 'afz_verified_note', $note );
 	}
 
 	public static function is_shop_page() {
