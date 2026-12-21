@@ -113,6 +113,7 @@ class AFZ_Widget_Reviews extends AFZ_Widget_Base {
 					<span class="mono reviews__count"><b>01</b> / <?php echo esc_html( str_pad( (string) count( $items ), 2, '0', STR_PAD_LEFT ) ); ?></span>
 					<button class="round-btn magnetic" type="button" data-rev="1" aria-label="<?php esc_attr_e( 'Next review', 'afazalif' ); ?>">→</button>
 				</div>
+				<?php echo AFZ_Frontend::trustbox( 'home', 'dark' ); // phpcs:ignore WordPress.Security.EscapeOutput -- built and escaped in trustbox() ?>
 			</div>
 		</section>
 		<?php

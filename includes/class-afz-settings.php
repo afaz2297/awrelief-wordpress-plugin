@@ -108,6 +108,16 @@ class AFZ_Settings {
 					'head_code' => array( 'label' => __( 'Code in <head>', 'afazalif' ), 'type' => 'code', 'default' => '<meta name="facebook-domain-verification" content="9l4ydf2ki8kg0ovyxor406cod1owo6" />' ),
 				),
 			),
+			'trustpilot'  => array(
+				'title'  => __( 'Trustpilot', 'afazalif' ),
+				'icon'   => 'dashicons-star-filled',
+				'intro'  => __( 'Shows your Trustpilot box under the homepage reviews and in the reviews on every product page.', 'afazalif' ),
+				'fields' => array(
+					'tp_code'    => array( 'label' => __( 'TrustBox code', 'afazalif' ), 'type' => 'code', 'default' => '', 'help' => __( 'In Trustpilot Business open Integrations → TrustBox library, pick a box your plan includes, copy its code and paste it here. With the free Review Collector box, a “Read our reviews” button is added beside it. Leave empty to hide the box.', 'afazalif' ) ),
+					'tp_home'    => array( 'label' => __( 'Show on the homepage', 'afazalif' ), 'type' => 'toggle', 'default' => '1' ),
+					'tp_product' => array( 'label' => __( 'Show on product pages', 'afazalif' ), 'type' => 'toggle', 'default' => '1' ),
+				),
+			),
 			'performance' => array(
 				'title'  => __( 'Speed', 'afazalif' ),
 				'icon'   => 'dashicons-performance',

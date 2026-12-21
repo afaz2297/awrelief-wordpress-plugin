@@ -629,6 +629,15 @@ body.menu-open .afz .mmenu__list a { transform: none; }
 .afz .verified::before { content: '✓'; width: 16px; height: 16px; border-radius: 50%; background: var(--gold); color: var(--ink); font-size: 10px; display: grid; place-items: center; }
 .afz .reviews__nav { display: flex; align-items: center; gap: 22px; margin-top: 44px; }
 .afz .reviews__count { color: var(--muted); } .afz .reviews__count b { color: var(--gold-hi); font-weight: 400; }
+/* Trustpilot box (AWRELIEF → Trustpilot) */
+.afz .afz-tp { display: flex; align-items: center; gap: 14px 28px; flex-wrap: wrap; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+.afz .afz-tp__label { color: var(--muted); }
+.afz .afz-tp__box { flex: 0 1 380px; min-width: 240px; min-height: 24px; }
+.afz .afz-tp__read + .afz-tp__box { flex-basis: 300px; }
+.afz .afz-tp__box a { color: var(--gold-hi); }
+.afz .afz-tp--light { margin: 0 0 44px; padding: 0 0 28px; border-top: 0; border-bottom: 1px solid var(--line-dark); }
+.afz .afz-tp--light .afz-tp__label { color: var(--muted-dark); }
+.afz .afz-tp--light .afz-tp__box a { color: var(--gold-lo); }
 
 /* =========================================================
    GIFT
